@@ -7,7 +7,7 @@ namespace Arbiter.Controllers;
 public class GetJobController : ControllerBase
 {
     [HttpGet]
-    public IActionResult Get([FromQuery] string jobId)
+    public IActionResult Post([FromQuery] string jobId)
     {
         if (string.IsNullOrWhiteSpace(jobId))
             return Error.Create(400, "BadRequest");

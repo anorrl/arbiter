@@ -12,6 +12,19 @@ public class RenewLeaseController : ControllerBase
     [HttpPost]
     public async Task<IActionResult> PostAsync([FromBody] RenewLeaseRequest request)
     {
+        /* validation check start */
+        if (!Request.Headers.TryGetValue("Authorization", out var authHeader))
+            return Error.Create(401, "Unauthorized");
+
+        var AccessKey = Configuration.GetStringFlag("DFStringAccessKey");
+        var token = authHeader.ToString();
+
+        if (!token.StartsWith("Bearer ") || token.Substring("Bearer ".Length).Trim() != AccessKey)
+        {
+            return Error.Create(401, "Unauthorized");
+        }
+        /* validation check end */
+
         try
         {
             bool success = await RenewLease(request.gameId, request.expirationInSeconds);

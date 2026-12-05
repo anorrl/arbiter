@@ -9,7 +9,7 @@ public sealed class RCCService
     private static readonly Sandbox Sandbox =
         SandboxManager.Create()
             .SetProcessMemoryLimit(2UL << 30)
-            .SetJobMemoryLimit(6UL << 30)
+            .SetJobMemoryLimit(1UL << 30) // originally set to 6GB, causes issues on all systems.
             .SetActiveProcessLimit(32)
             .SetAffinity(Helper.GetSuitableAffinity())
             .SetCPUHardCap(80) // dont wanna brick the vps do we
