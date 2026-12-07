@@ -87,7 +87,7 @@ public sealed class RCCService
         var process = Process.Start(startInfo)!;
 
         process.PriorityClass = ProcessPriorityClass.AboveNormal;
-        Helper.ApplyMitigations(process);
+        //Helper.ApplyMitigations(process);
         Helper.DisablePowerThrottling(process);
 
         Sandbox.Add(process);

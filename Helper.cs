@@ -144,7 +144,11 @@ public static class Helper
         }
         catch
         {
-            throw new Exception("Failed to parse Base64 string");
+            if (output.EndsWith("}"))
+                return output;
+            else
+                throw new Exception("Failed to parse Base64 string");
+
         }
     }
 
