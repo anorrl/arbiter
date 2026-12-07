@@ -6,8 +6,8 @@ namespace Arbiter.Controllers;
 [Route("[controller]")]
 public class GetJobController : ControllerBase
 {
-    [HttpGet]
-    public IActionResult Post([FromQuery] string jobId)
+    [HttpPost]
+    public async Task<IActionResult> PostAsync([FromQuery] string jobId)
     {
         if (string.IsNullOrWhiteSpace(jobId))
             return Error.Create(400, "BadRequest");
