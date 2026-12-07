@@ -69,7 +69,8 @@ public class StartGameController : ControllerBase
             }
             else
             {
-                raknetPort = Helper.GetGameServerPort();
+                raknetPort = Helper.GetAvailablePort(Configuration.GetIntFlag("DFIntGameServerMinPort"), Configuration.GetIntFlag("DFIntGameServerMaxPort"), "UDP");
+                //raknetPort = Helper.GetGameServerPort();
                 publicPort = raknetPort;
 
                 Logger.Debug($"Reverse proxy disabled: public={publicPort}");
