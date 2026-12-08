@@ -1,4 +1,5 @@
 using Microsoft.Extensions.Hosting.WindowsServices;
+using Microsoft.Win32;
 using System.Diagnostics;
 using System.Security;
 
@@ -37,6 +38,29 @@ public sealed class RCCService
     public static RCCService Start(int port)
     {
         var path = Configuration.GetStringFlag("FStringRCCServicePath");
+        if(path == "USEREG")
+        {
+            using(RegistryKey regKey = RegistryKey.OpenBaseKey(RegistryHive.CurrentUser, RegistryView.Registry32))
+            {
+                using(RegistryKey? key = regKey.OpenSubKey("Software\\kuro.remover\\ANORRL"))
+                {
+                    if (key == null)
+                    {
+                        Console.WriteLine("TEST");
+                        path = "";
+                    }
+                    else
+                    {
+                        object? value = key.GetValue("ACCServicePath");
+                        if (value == null)
+                            path = "";
+                        else
+                            path = value.GetType() == typeof(string) ? (string)value : "";
+                    }
+                }
+            }
+        }
+
         var name = Configuration.GetStringFlag("FStringRCCServiceName");
 
         if (string.IsNullOrWhiteSpace(name))
