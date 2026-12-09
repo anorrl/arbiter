@@ -46,7 +46,6 @@ public sealed class RCCService
                 {
                     if (key == null)
                     {
-                        Console.WriteLine("TEST");
                         path = "";
                     }
                     else
